@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة ختم القرآن — VIZORA</title>
+<meta name="description" content="حدّد يوم البداية ويوم الختم، والأداة تحسب لك وردك اليومي بالصفحات وتتابع تقدمك وتعويض اللي فاتك.">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#152030;--muted:#5e6b7c;--line:#e3e8f0;--accent:#1f5b3a;--soft:#e8f3ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 12px 40px}
+header h1{font-size:1.3rem;margin:0 0 4px}
+header p{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;color:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;background:var(--accent);color:#fff;min-height:44px}
+button.ghost{background:var(--soft);color:var(--accent)}
+button.mini{padding:6px 10px;min-height:34px;font-size:.8rem;background:var(--soft);color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stat{background:var(--soft);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}
+.stat span{font-size:.78rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-size:.88rem}
+th{color:var(--muted);font-size:.78rem}
+.empty{color:var(--muted);text-align:center;padding:20px 0;font-size:.9rem}
+.note{color:var(--muted);font-size:.78rem;margin:10px 0 0}
+.warn{background:#fff5e0;color:#8a6410;border-radius:8px;padding:6px 10px;font-size:.82rem;margin-top:8px}
+.bar{height:12px;border-radius:8px;background:var(--soft);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.big{font-size:1.6rem;font-weight:700;color:var(--accent)}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 data-cms="title">خطة ختم القرآن</h1>
+    <p data-cms="subtitle">حدّد يوم البداية ويوم الختم، والأداة تحسب لك وردك اليومي بالصفحات وتتابع تقدمك وتعويض اللي فاتك.</p>
+  </header>
+  <div class="ad-slot" data-slot="top"></div>
+
+  <div class="card">
+    <div class="grid2">
+      <div><label for="start">تاريخ البداية</label><input id="start" type="date"></div>
+      <div><label for="end">تاريخ الختم</label><input id="end" type="date"></div>
+    </div>
+    <div class="grid2" style="margin-top:8px">
+      <div><label for="total">عدد صفحات المصحف</label><input id="total" type="number" inputmode="numeric" value="604"></div>
+      <div><label for="current">آخر صفحة وصلت لها</label><input id="current" type="number" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button id="save">احسب الخطة</button>
+      <button id="today" class="ghost">علّم إنجاز النهاردة</button>
+      <button id="reset" class="ghost">مسح الكل</button>
+    </div>
+    <p id="msg" class="warn" hidden></p>
+  </div>
+
+  <div class="card">
+    <div class="big" id="perday">—</div>
+    <div class="note" id="perdaylbl">صفحة في اليوم</div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="stats" style="margin-top:12px">
+      <div class="stat"><b id="pct">—</b><span>نسبة الإنجاز</span></div>
+      <div class="stat"><b id="left">—</b><span>صفحات فاضلة</span></div>
+      <div class="stat"><b id="days">—</b><span>أيام فاضلة</span></div>
+      <div class="stat"><b id="state">—</b><span>موقفك</span></div>
+    </div>
+    <p class="note" id="advice"></p>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead><tr><th>اليوم</th><th>آخر صفحة</th><th>الورد</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty">مفيش تسجيل لسه — اضغط «علّم إنجاز النهاردة» كل يوم بعد وردك.</p>
+  </div>
+
+  <p class="note" data-cms="note">الصفحات على عدد صفحات المصحف المدني (٦٠٤) — غيّر الرقم لو مصحفك غير كده.</p>
+  <div class="ad-slot" data-slot="bottom"></div>
+</div>
+<script src="app.js?v=1"></script>
+<script src="ui.js?v=1"></script>
+<script src="ads.config.js"></script><script src="ads.js"></script><script src="cms.js"></script>
+</body>
+</html>
