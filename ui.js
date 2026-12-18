@@ -10,7 +10,7 @@
     var msg=$('msg');msg.hidden=true;
     if(p.error){$('perday').textContent='—';msg.hidden=false;msg.textContent=p.error;return;}
     $('perday').textContent=p.perDay.toLocaleString('ar-EG');
-    $('perdaylbl').textContent='صفحة في اليوم · '+p.span+' يوم';
+    $('perdaylbl').textContent='صفحة في اليوم · '+p.span.toLocaleString('ar-EG')+' يوم';
     $('fill').style.width=Math.min(100,p.pct)+'%';
     $('pct').textContent=p.pct.toLocaleString('ar-EG')+'%';
     $('left').textContent=p.leftPages.toLocaleString('ar-EG');
